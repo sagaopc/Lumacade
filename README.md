@@ -1,130 +1,137 @@
-# ROMdex
+<p align="center">
+  <img src="docs/romdex-logo.svg" alt="ROMdex" width="620">
+</p>
 
-**Gerenciador de ROMs e scraper de midias para RetroBat, LaunchBox e Playnite.** Identifica cada jogo, baixa textos, capas, caixas 3D, logos, videos e manuais, organiza tudo por sistema e leva a sua colecao de um frontend para outro sem perder nada. Interface escura estilo console.
-
-## O que o ROMdex faz
-
-- **Scraper de 7 fontes**: ScreenScraper, LaunchBox, IGDB, TheGamesDB, Steam, SteamGridDB e ArcadeItalia, com ordem configuravel por tipo de sistema (consoles, arcade e PC).
-- **Reconhece a ROM** pelo nome do arquivo, por partes do nome ou pela assinatura do arquivo (CRC/MD5/SHA1).
-- **Fila de revisao** para os jogos sem certeza: voce escolhe o resultado certo ou procura com outro nome.
-- **Edicao manual** de todos os textos e midias de cada jogo.
-- **Jogos ocultos**: BIOS, ZZZ(notagame) e arquivos de sistema somem sozinhos da lista, no ROMdex e no frontend; voce tambem oculta o que quiser e pode ver ou devolver tudo quando quiser.
-- **Traducao por IA** das descricoes para o portugues, local (LM Studio, Ollama) ou na nuvem.
-- **Videos** cortados e convertidos, com aceleracao pela placa NVIDIA.
-- **Caixas 3D** montadas a partir da capa 2D, com modelos de Steam, Switch, Switch 2, PlayStation e arcade.
-- **Tres bibliotecas**: busca e grava direto no RetroBat, no LaunchBox ou no Playnite.
-- **Migracao entre frontends**: RetroBat/EmulationStation, Pegasus, LaunchBox, Playnite e Lutris, em qualquer direcao, com opcao de **links** para varios frontends usarem as mesmas midias sem ocupar espaco de novo.
-- **Interface escura estilo console**, que se ajusta de 1366x768 ate 4K com escala do Windows.
-- **Seguranca**: copia de seguranca dos arquivos do frontend antes de gravar, e nada e apagado sem confirmacao.
-
-> Inspirado no ARRM (Another Recalbox ROM Manager). O ROMdex nasceu com o nome **Vitrine**: as pastas de configuracao continuam com esse nome, para quem ja usava nao perder nada.
-
-## Baixar e primeiro uso
-
-1. Baixe a versao mais recente em https://github.com/sagaopc/ROMdex/releases/latest - pegue o `ROMdex-windows.zip`, extraia e abra o `ROMdex.exe`. Nao precisa instalar nem ter Python (Windows 64 bits).
-2. Na primeira vez ele procura o RetroBat sozinho. Se nao achar, ou se voce usa LaunchBox ou Playnite, escolha a biblioteca no botao do alto a esquerda.
-3. Em **Configuracoes > Fontes**, preencha as contas que quiser usar. LaunchBox, Steam e ArcadeItalia funcionam sem conta.
-4. Feche o frontend (RetroBat, LaunchBox/Big Box) e clique em **Buscar dados**. Escolha os jogos, os textos e as midias e clique em **Comecar**.
-5. Os jogos que nao forem reconhecidos com certeza vao para **Revisar**.
-
-## Funcoes em detalhe
-
-### Busca de dados (scraper)
-
-| Fonte | Para que | Conta |
-|---|---|---|
-| ScreenScraper | Consoles e arcade; reconhece a ROM pelo arquivo; textos em portugues, videos, manuais | Usuario gratis + credenciais de desenvolvedor |
-| LaunchBox | Consoles, PC e arcade; capas 2D/3D, logos, fanart, video | Nao precisa (banco baixado uma vez) |
-| IGDB | Consoles e PC | Client ID/Secret gratis |
-| TheGamesDB | Consoles | Chave de API |
-| Steam | Jogos de PC, descricao em portugues, trailers | Nao precisa |
-| SteamGridDB | Capas verticais, logos e fundos da comunidade | Chave gratis |
-| ArcadeItalia | Arcade/MAME pelo nome da ROM | Nao precisa |
-
-- **Textos**: nome, descricao, data de lancamento, desenvolvedora, publicadora, generos, jogadores e nota.
-- **Midias**: capa, caixa 3D, logo (marquee), screenshot, titulo, fanart, video e manual.
-- **Prioridade**: a primeira fonte que tiver o dado ganha e as outras completam o que faltar. Descricao ja em portugues tem preferencia.
-- **Semelhanca minima** ajustavel (padrao 85%): acima dela o jogo e aceito sozinho, abaixo vai para a revisao.
-- Opcoes para **pular jogos completos**, **substituir ou manter** o que ja existe e **baixar so textos** ou **so midias**.
-
-### Revisao
-
-Lista os jogos com resultado incerto, mostra os candidatos de cada fonte lado a lado e deixa voce usar o resultado certo, procurar com outro nome ou pular.
-
-### Edicao manual
-
-Clique num jogo para abrir as abas **Informacoes**, **Descricao** e **Midias**. Da para mudar qualquer texto, trocar ou apagar cada midia (com **Salvar midias sozinho** ligado, a troca ja grava na hora; desligado, espera o **Salvar** ou Ctrl+S, que tambem grava os textos). O ROMdex lembra o sistema e o jogo em que voce estava, mesmo depois de buscar dados, recarregar ou fechar o programa. A visualizacao alterna entre **Capas** e **Lista**, com busca por nome.
-
-### Jogos ocultos
-
-- **Por padrao**, o que nao e jogo fica oculto: BIOS, entradas ZZZ(notagame) do MAME/FBNeo, programas de teste e de sistema, e instaladores nas pastas de jogos de PC. Da para desligar em **Configuracoes > Geral**.
-- **Ocultar os selecionados**: botao **Ocultar**, clique direito ou Ctrl+H.
-- **Ver os ocultos por enquanto**: botao **Ocultos**. Eles aparecem apagados.
-- **Mostrar de novo**: selecione os ocultos e clique em **Mostrar de novo**. Um arquivo que o ROMdex escondeu sozinho e voce devolveu nao e escondido de novo.
-- O oculto vale tambem no frontend (RetroBat, LaunchBox e Playnite). Na migracao, o que esta oculto continua oculto no destino (o Pegasus nao tem essa opcao).
-- Ocultar nao apaga nada: o arquivo continua no disco e a busca de dados simplesmente pula os ocultos.
-
-### Traducao por IA
-
-Traduz as descricoes para o portugues, automaticamente depois da busca ou pelo botao **Traduzir com IA**. Funciona com qualquer servidor compativel com a API da OpenAI: **LM Studio** ou **Ollama** no seu PC (gratis), OpenAI, OpenRouter ou Gemini (com chave). Tem botao **Testar** nas configuracoes.
-
-### Videos
-
-- Trecho de ate 60 s em 720p e 5 Mbps (ajustavel), pulando a abertura.
-- Fontes em ordem configuravel: ScreenScraper, LaunchBox, ArcadeItalia, Steam, IGDB e busca no YouTube.
-- Usa a placa NVIDIA (NVENC) quando disponivel.
-- O ffmpeg, o yt-dlp e o Deno sao baixados sozinhos na primeira vez.
-
-### Caixas 3D
-
-Monta caixas 3D a partir da capa 2D (no arcade, a partir do flyer):
-
-| Modelo | Usado por padrao em |
-|---|---|
-| Caixa Steam (selo e lombada da Steam) | Windows/PC e recomps |
-| Estojo Nintendo Switch | Switch |
-| Estojo Switch 2 (bordas e tarja vermelhas, arte do jogo embaixo) | Switch 2 |
-| Estojo azul PlayStation | PS4 e PS5 |
-| Caixa arcade (flyer na frente, marquee em cima, titulo na lateral) | MAME, TeknoParrot, Naomi e outros |
-| Caixa generica com a lombada na cor do console | Xbox e os demais |
-
-- **Durante a busca**: se a fonte nao tiver caixa 3D, ela e montada com a capa baixada.
-- **Botao Caixas 3D**: monta para os jogos que ainda nao tem, com previa e escolha do modelo por sistema.
-- A capa 2D usada fica guardada para refazer a caixa depois sem baixar de novo.
-
-### Bibliotecas: RetroBat, LaunchBox ou Playnite
-
-O botao no alto a esquerda escolhe qual biblioteca a tela mostra e onde a busca grava. Busca, revisao, edicao e caixas 3D funcionam igual nas tres.
-
-- **LaunchBox**: feche o LaunchBox e o Big Box antes de buscar, porque eles regravam os dados ao fechar.
-- **Playnite**: a lista vem de uma extensao que o ROMdex instala. Com o Playnite aberto, ela exporta quando o ROMdex pede e recebe as mudancas sozinha, em lotes, sem travar o Playnite.
-
-### Migracao entre frontends
-
-Leva jogos, textos e midias entre RetroBat/EmulationStation, Pegasus, LaunchBox, Playnite e Lutris, em qualquer direcao, em tres passos: origem e destino; o que migrar (plataformas, campos, midias e como leva-las); previa e migracao com progresso na tela.
-
-- **Links**: o destino usa o mesmo arquivo do frontend antigo, sem ocupar espaco de novo. Em discos diferentes e preciso o Modo de desenvolvedor do Windows; sem ele, a midia e copiada e o ROMdex avisa.
-- **LaunchBox**: as plataformas entram organizadas nas categorias certas, e ha a opcao de usar a caixa 3D como capa da frente.
-- Os arquivos do destino ganham copia de seguranca antes. As ROMs e os executaveis nao sao copiados.
-
-## Seguranca
-
-- **Sem servidor, sem telemetria, sem atualizacao escondida.** O ROMdex so conversa com as fontes de dados, com o GitHub (para baixar ffmpeg, yt-dlp e Deno) e com o servidor de traducao que voce configurar.
-- **Ferramentas conferidas:** o ffmpeg, o yt-dlp e o Deno so sao usados se a soma SHA-256 bater com a publicada pelo proprio projeto; senao o arquivo e apagado.
-- **Dados das fontes tratados como nao confiaveis:** so enderecos http/https sao baixados; o nome e a extensao dos arquivos sao limpos; manuais so sao gravados se forem PDF; ha limite de tamanho nos downloads.
-- **Abrir pelo sistema** (botao nas midias) so abre imagens, videos e PDFs, nunca programas.
-- **Chaves de API** ficam no seu config e so vao por https (a da traducao tambem pode ir para um servidor no seu PC ou na rede local).
-
-## Onde ficam as coisas
-
-- Configuracoes: `%APPDATA%\Vitrine\config.json`
-- Cache (banco do LaunchBox, ferramentas de video): `%LOCALAPPDATA%\Vitrine`
-- Copias de seguranca: no RetroBat, ao lado do gamelist; no LaunchBox, em `Data\Backups\Vitrine`
-
-## Novidades
-
-O que mudou em cada versao aparece na descricao de cada Release, em https://github.com/sagaopc/ROMdex/releases
+<p align="center">
+  <b>ROM manager and media scraper for RetroBat, LaunchBox and Playnite</b><br>
+  Identifies every game and downloads text, cover art, 3D boxes, logos, videos and manuals, organizes everything by system and moves your collection from one frontend to another without losing anything. Dark console-style interface.
+</p>
 
 ---
 
-Este repositorio tem apenas os downloads. O ROMdex e um programa de codigo fechado. Ele nao inclui jogos, ROMs nem BIOS: use as suas proprias copias. Os dados e midias vem das fontes listadas acima, sujeitos as regras de cada uma.
+## What ROMdex does
+
+- **Scraper with 7 sources**: ScreenScraper, LaunchBox, IGDB, TheGamesDB, Steam, SteamGridDB and ArcadeItalia, with a configurable order per system type (consoles, arcade and PC).
+- **Recognizes the ROM** by file name, by parts of the name, or by the file signature (CRC/MD5/SHA1).
+- **Review queue** for uncertain games: you pick the right match or search with another name.
+- **Manual editing** of all text and media for each game.
+- **Hidden games**: BIOS, ZZZ(notagame) and system files are hidden from the list automatically, in ROMdex and in the frontend; you can also hide anything you want and bring it back whenever you like.
+- **AI translation** of descriptions into Portuguese, locally (LM Studio, Ollama) or in the cloud.
+- **Videos** trimmed and converted, with NVIDIA GPU acceleration.
+- **3D boxes** built from the 2D cover, with templates for Steam, Switch, Switch 2, PlayStation and arcade.
+- **Three libraries**: scrape and write straight into RetroBat, LaunchBox or Playnite.
+- **Migration between frontends**: RetroBat/EmulationStation, Pegasus, LaunchBox, Playnite and Lutris, in any direction, with an option for **links** so several frontends share the same media without using disk space twice.
+- **Dark console-style interface** that scales from 1366x768 up to 4K with Windows scaling.
+- **Safety**: backs up the frontend files before writing, and nothing is deleted without confirmation.
+
+> Inspired by ARRM (Another Recalbox ROM Manager). ROMdex started out as **Vitrine**: the config folders keep that name so existing users don't lose anything.
+
+## Download and first run
+
+1. Get the latest version at https://github.com/sagaopc/ROMdex/releases/latest - download `ROMdex-windows.zip`, extract it and open `ROMdex.exe`. No install, no Python needed (Windows 64-bit).
+2. On the first run it finds RetroBat by itself. If it doesn't, or if you use LaunchBox or Playnite, pick the library from the button at the top left.
+3. In **Settings > Sources**, fill in the accounts you want to use. LaunchBox, Steam and ArcadeItalia work without an account.
+4. Close the frontend (RetroBat, LaunchBox/Big Box) and click **Fetch data**. Choose the games, the text and the media, then click **Start**.
+5. Games that aren't recognized with confidence go to **Review**.
+
+## Features in detail
+
+### Data fetching (scraper)
+
+| Source | What for | Account |
+|---|---|---|
+| ScreenScraper | Consoles and arcade; recognizes the ROM by file; text, videos, manuals | Free user + developer credentials |
+| LaunchBox | Consoles, PC and arcade; 2D/3D covers, logos, fanart, video | Not needed (database downloaded once) |
+| IGDB | Consoles and PC | Free Client ID/Secret |
+| TheGamesDB | Consoles | API key |
+| Steam | PC games, description, trailers | Not needed |
+| SteamGridDB | Vertical covers, logos and backgrounds from the community | Free key |
+| ArcadeItalia | Arcade/MAME by ROM name | Not needed |
+
+- **Text**: name, description, release date, developer, publisher, genres, players and rating.
+- **Media**: cover, 3D box, logo (marquee), screenshot, title, fanart, video and manual.
+- **Priority**: the first source that has a field wins, the others fill in what's missing.
+- **Minimum similarity** is adjustable (default 85%): above it the game is accepted on its own, below it goes to review.
+- Options to **skip complete games**, **overwrite or keep** what already exists, and **fetch only text** or **only media**.
+
+### Review
+
+Lists the uncertain games, shows the candidates from each source side by side, and lets you use the right match, search with another name, or skip.
+
+### Manual editing
+
+Click a game to open the **Info**, **Description** and **Media** tabs. You can change any text and swap or remove each media item (with **Auto-save media** on, a swap is written right away; off, it waits for **Save** or Ctrl+S, which also saves the text). ROMdex remembers the system and the game you were on, even after fetching data, reloading or closing the program. The view switches between **Covers** and **List**, with search by name.
+
+### Hidden games
+
+- **By default**, non-games are hidden: BIOS, ZZZ(notagame) entries from MAME/FBNeo, test and system programs, and installers in PC game folders. You can turn it off in **Settings > General**.
+- **Hide the selection**: the **Hide** button, right-click or Ctrl+H.
+- **See the hidden ones for now**: the **Hidden** button. They appear dimmed.
+- **Show again**: select the hidden games and click **Show again**. A file that ROMdex hid by itself and you brought back is not hidden again.
+- Hidden also applies in the frontend (RetroBat, LaunchBox and Playnite). On migration, what is hidden stays hidden at the destination (Pegasus has no such option).
+- Hiding deletes nothing: the file stays on disk and data fetching simply skips hidden games.
+
+### AI translation
+
+Translates descriptions into Portuguese, automatically after fetching or with the **Translate with AI** button. Works with any server compatible with the OpenAI API: **LM Studio** or **Ollama** on your PC (free), OpenAI, OpenRouter or Gemini (with a key). There's a **Test** button in settings.
+
+### Videos
+
+- A clip of up to 60 s at 720p and 5 Mbps (adjustable), skipping the intro.
+- Sources in a configurable order: ScreenScraper, LaunchBox, ArcadeItalia, Steam, IGDB and a YouTube search.
+- Uses the NVIDIA GPU (NVENC) when available.
+- ffmpeg, yt-dlp and Deno are downloaded automatically on first use.
+
+### 3D boxes
+
+Builds 3D boxes from the 2D cover (for arcade, from the flyer):
+
+| Template | Default for |
+|---|---|
+| Steam box (Steam badge and spine) | Windows/PC and recomps |
+| Nintendo Switch case | Switch |
+| Switch 2 case (red borders and band, game art below) | Switch 2 |
+| Blue PlayStation case | PS4 and PS5 |
+| Arcade box (flyer on front, marquee on top, title on the side) | MAME, TeknoParrot, Naomi and others |
+| Generic box with the spine in the console color | Xbox and the rest |
+
+- **During fetching**: if the source has no 3D box, it is built from the downloaded cover.
+- **3D boxes button**: builds them for games that don't have one yet, with a preview and a per-system template choice.
+- The 2D cover used is kept so the box can be rebuilt later without downloading again.
+
+### Libraries: RetroBat, LaunchBox or Playnite
+
+The button at the top left chooses which library the screen shows and where fetching writes. Fetching, review, editing and 3D boxes all work the same in the three.
+
+- **LaunchBox**: close LaunchBox and Big Box before fetching, because they rewrite their data on close.
+- **Playnite**: the list comes from an extension ROMdex installs. With Playnite open, it exports when ROMdex asks and takes in the changes by itself, in batches, without freezing Playnite.
+
+### Migration between frontends
+
+Moves games, text and media between RetroBat/EmulationStation, Pegasus, LaunchBox, Playnite and Lutris, in any direction, in three steps: source and destination; what to migrate (platforms, fields, media and how to carry it); preview and migration with on-screen progress.
+
+- **Links**: the destination uses the same file as the old frontend, without using disk space twice. Across different drives you need Windows Developer Mode; without it, the media is copied and ROMdex says so.
+- **LaunchBox**: platforms are placed in the right categories, and there's an option to use the 3D box as the front cover.
+- Destination files are backed up first. ROMs and executables are not copied.
+
+## Safety
+
+- **No server, no telemetry, no hidden updates.** ROMdex only talks to the data sources, to GitHub (to download ffmpeg, yt-dlp and Deno) and to the translation server you configure.
+- **Verified tools:** ffmpeg, yt-dlp and Deno are only used if the SHA-256 matches the one published by the project itself; otherwise the file is deleted.
+- **Source data treated as untrusted:** only http/https addresses are downloaded; file names and extensions are sanitized; manuals are only saved if they are real PDFs; downloads have a size limit.
+- **Open with the system** (button on media) only opens images, videos and PDFs, never programs.
+- **API keys** stay in your config and are only sent over https (the translation one can also go to a server on your PC or local network).
+
+## Where things are
+
+- Settings: `%APPDATA%\Vitrine\config.json`
+- Cache (LaunchBox database, video tools): `%LOCALAPPDATA%\Vitrine`
+- Backups: next to the gamelist in RetroBat; in `Data\Backups\Vitrine` for LaunchBox
+
+## What's new
+
+What changed in each version is shown in each Release's description, at https://github.com/sagaopc/ROMdex/releases
+
+---
+
+This repository holds only the downloads. ROMdex is closed-source. It does not include games, ROMs or BIOS: use your own copies. The data and media come from the sources listed above, subject to each one's rules.
